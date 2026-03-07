@@ -23,7 +23,7 @@ gem "lookbook", "~> 2.3"               # Component preview (dev + staging)
 gem "simple_form", "~> 5.3"            # Optional: simplifies form rendering
 
 # ── Pagination ────────────────────────────────────────────────────────────
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.3"
 
 # ── Environment ───────────────────────────────────────────────────────────
 gem "bootsnap", require: false
