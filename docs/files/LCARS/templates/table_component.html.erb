@@ -1,0 +1,108 @@
+<%# app/components/lcars/display/table_component.html.erb %>
+
+<div class="overflow-x-auto" role="region" aria-label="Data table">
+  <table class="<%= table_classes %>">
+
+    <%# ── Table head ──────────────────────────────────────────────── %>
+    <thead>
+      <tr>
+        <% @columns.each do |col| %>
+          <th
+            scope="col"
+            class="<%= header_classes(col) %>"
+            <% if col[:width] %>style="width: <%= col[:width] %>"<% end %>
+          >
+            <% if col[:sortable] %>
+              <%= link_to(
+                request.params.merge(
+                  @sort_url_param      => col[:key],
+                  @direction_url_param => sort_direction_for(col)
+                ),
+                style: "text-decoration:none; color: inherit;"
+              ) do %>
+                <%= col[:label] %>
+              <% end %>
+            <% else %>
+              <%= col[:label] %>
+            <% end %>
+          </th>
+        <% end %>
+
+        <% if @row_actions %>
+          <th scope="col" style="text-align:right;">ACTIONS</th>
+        <% end %>
+      </tr>
+    </thead>
+
+    <%# ── Table body ──────────────────────────────────────────────── %>
+    <tbody>
+
+      <% if empty? %>
+        <%# Empty state %>
+        <tr>
+          <td colspan="<%= column_count %>" style="text-align:center; padding: 40px 16px;">
+            <div class="lcars-section-label" style="color: var(--lcars-gray-mid);">
+              <%= @empty_message %>
+            </div>
+            <div class="mono" style="color: var(--lcars-gray-dark); font-size: 1.8rem; margin-top: 8px;" aria-hidden="true">
+              — — —
+            </div>
+          </td>
+        </tr>
+
+      <% else %>
+        <% @rows.each_with_index do |row, idx| %>
+          <tr data-row-index="<%= idx %>">
+
+            <% @columns.each do |col| %>
+              <td class="<%= cell_classes(col) %>">
+                <% value = cell_value(row, col) %>
+
+                <% case col[:type]&.to_sym %>
+
+                <% when :status %>
+                  <span class="lcars-badge <%= status_badge_class(value) %>">
+                    <%= value.to_s.upcase %>
+                  </span>
+
+                <% when :badge %>
+                  <span class="lcars-badge lcars-badge--<%= col[:badge_colour] || 'blue' %>">
+                    <%= value %>
+                  </span>
+
+                <% when :numeric %>
+                  <span class="mono" style="color: var(--lcars-blue-light);">
+                    <%= value %>
+                  </span>
+
+                <% when :boolean %>
+                  <% if value %>
+                    <span class="lcars-badge lcars-badge--green">YES</span>
+                  <% else %>
+                    <span class="lcars-badge lcars-badge--ghost">NO</span>
+                  <% end %>
+
+                <% else %>
+                  <%= value %>
+                <% end %>
+
+              </td>
+            <% end %>
+
+            <%# Row action buttons %>
+            <% if @row_actions %>
+              <td style="text-align:right; white-space:nowrap;">
+                <div style="display:flex; align-items:center; justify-content:flex-end; gap:4px;">
+                  <%= content %>
+                </div>
+              </td>
+            <% end %>
+
+          </tr>
+        <% end %>
+      <% end %>
+
+    </tbody>
+
+  </table>
+</div>

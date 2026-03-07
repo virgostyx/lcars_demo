@@ -1,0 +1,55 @@
+<%# app/components/lcars/display/data_readout_component.html.erb %>
+
+<div
+  class="lcars-readout <%= @html_class %>"
+  data-controller="lcars-data-readout"
+  data-lcars-data-readout-animate-value="<%= true %>"
+>
+
+  <%# ── Top row: label + live dot + data ID ────────────────────────── %>
+  <div style="display:flex; align-items:center; justify-content:space-between;">
+    <% if @label.present? %>
+      <span class="lcars-readout__label"><%= @label %></span>
+    <% end %>
+
+    <div style="display:flex; align-items:center; gap:6px;">
+      <% if @live %>
+        <span
+          class="lcars-status-dot lcars-status-dot--live"
+          title="Live data"
+          aria-label="Live feed"
+        ></span>
+      <% end %>
+      <span
+        class="lcars-panel__id"
+        style="font-size: 0.55rem;"
+        aria-hidden="true"
+      ><%= @data_id %></span>
+    </div>
+  </div>
+
+  <%# ── Value row: big number + unit + trend ───────────────────────── %>
+  <div style="display:flex; align-items:baseline; gap:8px; line-height:1; margin-top:2px;">
+
+    <span
+      class="<%= value_classes %>"
+      data-lcars-data-readout-target="value"
+      aria-live="<%= @live ? 'polite' : 'off' %>"
+      aria-atomic="true"
+    ><%= @value %></span>
+
+    <% if @unit.present? %>
+      <span class="lcars-readout__unit"><%= @unit %></span>
+    <% end %>
+
+    <% if @trend.present? %>
+      <span
+        class="<%= trend_colour_class %>"
+        style="font-weight:bold; font-size:1rem;"
+        aria-label="Trend: <%= @trend %>"
+      ><%= trend_symbol %></span>
+    <% end %>
+
+  </div>
+
+</div>

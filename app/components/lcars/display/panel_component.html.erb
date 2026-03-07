@@ -1,0 +1,54 @@
+<%# app/components/lcars/display/panel_component.html.erb %>
+
+<div
+  class="<%= panel_classes %>"
+  <% if @collapsible %>
+    data-controller="lcars-panel"
+    data-lcars-panel-collapsed-value="<%= @collapsed %>"
+  <% end %>
+>
+
+  <%# ── Optional header (title + panel ID + collapse toggle) ────────── %>
+  <% if show_header? %>
+    <div class="lcars-panel__header">
+
+      <% if @title.present? %>
+        <h2 class="lcars-panel__title <%= title_colour_class %>">
+          <%= @title %>
+        </h2>
+      <% end %>
+
+      <div class="flex items-center gap-2">
+        <span class="lcars-panel__id"><%= @panel_id %></span>
+
+        <% if @collapsible %>
+          <button
+            class="lcars-panel__collapse-btn"
+            style="background: none; border: none; cursor: pointer; color: var(--lcars-gray-mid); font-size: 0.70rem; padding: 0 4px;"
+            data-lcars-panel-target="toggle"
+            data-action="click->lcars-panel#toggle"
+            aria-expanded="<%= !@collapsed %>"
+            aria-label="<%= @collapsed ? 'Expand' : 'Collapse' %> <%= @title || 'panel' %>"
+          >
+            <span data-lcars-panel-target="icon"><%= @collapsed ? "▶" : "▼" %></span>
+          </button>
+        <% end %>
+      </div>
+
+    </div>
+  <% end %>
+  <%# / header %>
+
+  <%# ── Panel body ──────────────────────────────────────────────────── %>
+  <div
+    class="lcars-panel__body"
+    <% if @collapsible %>
+      data-lcars-panel-target="body"
+      <%= "hidden" if @collapsed %>
+    <% end %>
+  >
+    <%= content %>
+  </div>
+  <%# / body %>
+
+</div>

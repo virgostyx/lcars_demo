@@ -1,0 +1,65 @@
+<%# app/components/lcars/navigation/nav_component.html.erb %>
+
+<nav class="lcars-nav" aria-label="Main navigation">
+  <% @groups.each do |group| %>
+
+    <div
+      class="lcars-nav-group"
+      role="group"
+      aria-label="<%= group[:label] %>"
+    >
+
+      <%# Group label %>
+      <% if group[:label].present? %>
+        <div class="lcars-nav-group-label" aria-hidden="true">
+          <%= group[:label] %>
+        </div>
+      <% end %>
+
+      <%# Nav items %>
+      <% group[:items].each do |item| %>
+        <%= link_to item[:path],
+          class: item_classes(item),
+          aria: {
+            current: active?(item) ? "page" : nil,
+            label:   item[:label]
+          } do %>
+
+          <%# Left colour indicator strip %>
+          <div class="lcars-nav-item__indicator" aria-hidden="true"></div>
+
+          <%# Label area %>
+          <div class="lcars-nav-item__label">
+
+            <span style="display:flex; align-items:center; gap:5px;">
+              <% if @show_icons && item[:icon].present? %>
+                <span class="lcars-nav-item__icon" aria-hidden="true" style="font-size:0.72rem;">
+                  <%= item[:icon] %>
+                </span>
+              <% end %>
+              <%= item[:label] %>
+            </span>
+
+            <%# Optional badge (unread count, alerts, etc.) %>
+            <% if item[:badge].present? && item[:badge].to_i > 0 %>
+              <span
+                class="lcars-badge lcars-badge--orange"
+                style="font-size:0.55rem; padding:1px 5px;"
+                aria-label="<%= item[:badge] %> items"
+              ><%= item[:badge] %></span>
+            <% end %>
+
+          </div>
+          <%# / label %>
+
+        <% end %>
+        <%# / link_to %>
+      <% end %>
+      <%# / items loop %>
+
+    </div>
+    <%# / group %>
+
+  <% end %>
+  <%# / groups loop %>
+</nav>

@@ -1,0 +1,80 @@
+<%# app/components/lcars/layout/shell_component.html.erb %>
+<div class="<%= shell_classes %>">
+
+  <%# ═══ TOP CHROME ════════════════════════════════════════════════════ %>
+  <div class="lcars-top-chrome">
+
+    <%# Top-left elbow — connects top bar to sidebar %>
+    <div class="<%= top_elbow_class %>"></div>
+
+    <%# Sidebar-width spacer (sits above the sidebar) %>
+    <div style="width: calc(var(--lcars-sidebar) - var(--lcars-elbow-size)); flex-shrink:0; background: var(--lcars-lilac); height: var(--lcars-unit-third);"></div>
+
+    <%# Gap between sidebar and main top bar %>
+    <div style="width: 6px; background: var(--lcars-bg-base); flex-shrink:0;"></div>
+
+    <%# Main top bar — fills remaining space %>
+    <div class="<%= top_bar_class %> flex items-center justify-between px-4" style="height: var(--lcars-unit-third);">
+      <span class="chrome-bold" style="color: var(--lcars-bg-void); font-size: 0.95rem;">
+        <%= @title %>
+      </span>
+    </div>
+
+    <%# Gap %>
+    <div style="width: 6px; background: var(--lcars-bg-base); flex-shrink:0;"></div>
+
+    <%# Right-side orange end cap with page ID %>
+    <div style="background: var(--lcars-orange); height: var(--lcars-unit-third); width: 130px; border-radius: 0 999px 999px 0; flex-shrink:0; display:flex; align-items:center; justify-content:flex-end; padding-right:12px;">
+      <% if @page_id %>
+        <span class="mono" style="color: var(--lcars-bg-void); font-size: 0.60rem;"><%= @page_id %></span>
+      <% end %>
+    </div>
+
+  </div>
+  <%# / TOP CHROME %>
+
+  <%# ═══ BODY AREA ══════════════════════════════════════════════════════ %>
+  <div class="lcars-body-area">
+
+    <%# LEFT SIDEBAR %>
+    <div class="lcars-sidebar-chrome">
+      <%= sidebar %>
+    </div>
+
+    <%# MAIN CONTENT %>
+    <main class="lcars-content" role="main" id="main-content">
+      <%= content %>
+    </main>
+
+  </div>
+  <%# / BODY AREA %>
+
+  <%# ═══ BOTTOM CHROME ═════════════════════════════════════════════════ %>
+  <div class="lcars-bottom-chrome">
+
+    <%# Bottom-left elbow — connects sidebar to bottom bar %>
+    <div class="<%= bottom_elbow_class %>"></div>
+
+    <%# Sidebar-width spacer (sits below sidebar) %>
+    <div style="width: calc(var(--lcars-sidebar) - var(--lcars-elbow-size)); flex-shrink:0; background: var(--lcars-purple); height: var(--lcars-unit-third);"></div>
+
+    <%# Gap %>
+    <div style="width: 6px; background: var(--lcars-bg-base); flex-shrink:0;"></div>
+
+    <%# Left orange rounded cap %>
+    <div style="background: var(--lcars-orange); height: var(--lcars-unit-third); width: 80px; border-radius: 999px 0 0 999px; flex-shrink:0;"></div>
+
+    <%# Main bottom bar %>
+    <div class="<%= bottom_bar_class %> flex items-center px-3" style="height: var(--lcars-unit-third);">
+      <span class="mono" style="color: var(--lcars-bg-void); font-size: 0.55rem;">
+        STARDATE <%= Time.now.strftime("%Y.%j") %>
+      </span>
+    </div>
+
+    <%# Right rounded cap %>
+    <div style="background: var(--lcars-mariner); height: var(--lcars-unit-third); width: 60px; border-radius: 0 999px 999px 0; flex-shrink:0;"></div>
+
+  </div>
+  <%# / BOTTOM CHROME %>
+
+</div>

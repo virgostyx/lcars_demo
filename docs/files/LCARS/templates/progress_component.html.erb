@@ -1,0 +1,54 @@
+<%# app/components/lcars/display/progress_component.html.erb %>
+
+<div
+  class="lcars-progress-wrapper"
+  role="progressbar"
+  aria-valuenow="<%= @value.to_i %>"
+  aria-valuemin="0"
+  aria-valuemax="<%= @max.to_i %>"
+  aria-label="<%= [@label, display_value].compact.join(': ') %>"
+  data-controller="<%= @animated || critical? ? 'lcars-progress' : nil %>"
+  data-lcars-progress-current-value="<%= @value %>"
+  data-lcars-progress-max-value="<%= @max %>"
+  data-lcars-progress-critical-value="<%= @critical_threshold || 0 %>"
+>
+
+  <%# ── Label row ──────────────────────────────────────────────────── %>
+  <% if @label.present? || @show_value %>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+      <% if @label.present? %>
+        <span class="lcars-section-label"><%= @label %></span>
+      <% end %>
+      <% if @show_value %>
+        <span
+          class="mono"
+          style="font-size:0.78rem; color: <%= critical? ? 'var(--lcars-red)' : 'var(--lcars-orange)' %>;"
+          data-lcars-progress-target="value"
+        >
+          <%= display_value %>
+        </span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%# ── Segmented style ─────────────────────────────────────────────── %>
+  <% if @style == :segmented %>
+    <div class="lcars-progress-segments" aria-hidden="true">
+      <% @max.to_i.times do |i| %>
+        <div class="lcars-progress-segments__segment <%= i < filled_segments ? segment_filled_class : '' %>">
+        </div>
+      <% end %>
+    </div>
+
+  <%# ── Linear style (default) ─────────────────────────────────────── %>
+  <% else %>
+    <div class="<%= progress_classes %>">
+      <div
+        class="<%= fill_classes %>"
+        style="width: <%= percentage %>%;"
+        data-lcars-progress-target="fill"
+      ></div>
+    </div>
+  <% end %>
+
+</div>

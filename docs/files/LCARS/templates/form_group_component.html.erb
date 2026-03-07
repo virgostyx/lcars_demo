@@ -1,0 +1,185 @@
+<%# app/components/lcars/forms/form_group_component.html.erb %>
+
+<div class="lcars-form-group <%= @html_class %>">
+
+  <%# ── INLINE inputs: checkbox, radio, toggle ──────────────────────── %>
+  <% if inline_input? %>
+
+    <% wrapper_class = case @type
+       when :toggle   then "lcars-toggle-wrapper"
+       when :radio    then "lcars-radio-wrapper"
+       else                "lcars-checkbox-wrapper"
+       end %>
+
+    <label class="<%= wrapper_class %>" for="<%= field_id %>">
+
+      <%# The actual input element %>
+      <% if @f %>
+        <% case @type %>
+        <% when :checkbox, :toggle %>
+          <%= @f.check_box @field,
+            { class: input_classes,
+              id: field_id,
+              disabled: @disabled,
+              role: (@type == :toggle ? "switch" : nil),
+              data: (@type == :toggle ? { controller: "lcars-toggle", action: "change->lcars-toggle#change" } : {}) },
+            "1", "0" %>
+        <% when :radio %>
+          <%= @f.radio_button @field, @checked,
+            class: input_classes, id: field_id, disabled: @disabled %>
+        <% end %>
+      <% else %>
+        <input
+          type="checkbox"
+          id="<%= field_id %>"
+          name="<%= @field %>"
+          class="<%= input_classes %>"
+          <%= "checked" if @checked %>
+          <%= "disabled" if @disabled %>
+          <%= "required" if @required %>
+          role="<%= @type == :toggle ? 'switch' : nil %>"
+          <%= "data-controller='lcars-toggle' data-action='change->lcars-toggle#change'" if @type == :toggle %>
+        >
+      <% end %>
+
+      <%# Label text %>
+      <span class="lcars-label <%= label_colour_class %>">
+        <%= @label %>
+        <% if @required %>
+          <span class="lcars-red-color ml-1" aria-hidden="true">*</span>
+        <% end %>
+      </span>
+
+    </label>
+
+  <%# ── BLOCK inputs: text, email, password, select, textarea, etc. ── %>
+  <% else %>
+
+    <label class="lcars-label <%= label_colour_class %>" for="<%= field_id %>">
+      <%= @label %>
+      <% if @required %>
+        <span class="lcars-red-color ml-1" aria-hidden="true">*</span>
+      <% end %>
+    </label>
+
+    <% case @type %>
+
+    <%# ── Textarea ──────────────────────────────────────────────────── %>
+    <% when :textarea %>
+      <% if @f %>
+        <%= @f.text_area @field,
+          class: input_classes,
+          id: field_id,
+          placeholder: @placeholder,
+          disabled: @disabled,
+          required: @required,
+          rows: 4,
+          aria: {
+            invalid:      has_errors?,
+            describedby:  has_errors? ? "#{field_id}-error" : nil
+          } %>
+      <% else %>
+        <textarea
+          id="<%= field_id %>"
+          name="<%= @field %>"
+          class="<%= input_classes %>"
+          placeholder="<%= @placeholder %>"
+          rows="4"
+          <%= "disabled" if @disabled %>
+          <%= "required" if @required %>
+          aria-invalid="<%= has_errors? %>"
+          <%= "aria-describedby='#{field_id}-error'" if has_errors? %>
+        ></textarea>
+      <% end %>
+
+    <%# ── Select ────────────────────────────────────────────────────── %>
+    <% when :select %>
+      <div class="lcars-select-wrapper">
+        <% if @f %>
+          <%= @f.select @field,
+            @options,
+            { include_blank: @include_blank, selected: @selected },
+            { class: input_classes,
+              id: field_id,
+              disabled: @disabled,
+              required: @required,
+              aria: { invalid: has_errors? } } %>
+        <% else %>
+          <select
+            id="<%= field_id %>"
+            name="<%= @field %>"
+            class="<%= input_classes %>"
+            <%= "disabled" if @disabled %>
+            <%= "required" if @required %>
+            aria-invalid="<%= has_errors? %>"
+          >
+            <% if @include_blank %>
+              <option value="">
+                <%= @include_blank.is_a?(String) ? @include_blank : "" %>
+              </option>
+            <% end %>
+            <% (@options || []).each do |option| %>
+              <% opt_label, opt_value = option.is_a?(Array) ? option : [option, option] %>
+              <option
+                value="<%= opt_value %>"
+                <%= "selected" if opt_value.to_s == @selected.to_s %>
+              ><%= opt_label %></option>
+            <% end %>
+          </select>
+        <% end %>
+      </div>
+
+    <%# ── Standard text-like inputs ─────────────────────────────────── %>
+    <% else %>
+      <% if @f %>
+        <% method_name = @type == :text ? :text_field : :"#{@type}_field" %>
+        <%= @f.send(
+          method_name,
+          @field,
+          class:       input_classes,
+          id:          field_id,
+          placeholder: @placeholder,
+          disabled:    @disabled,
+          required:    @required,
+          aria: {
+            invalid:     has_errors?,
+            describedby: has_errors? ? "#{field_id}-error" : nil
+          }
+        ) %>
+      <% else %>
+        <input
+          type="<%= @type %>"
+          id="<%= field_id %>"
+          name="<%= @field %>"
+          class="<%= input_classes %>"
+          placeholder="<%= @placeholder %>"
+          <%= "disabled" if @disabled %>
+          <%= "required" if @required %>
+          aria-invalid="<%= has_errors? %>"
+          <%= "aria-describedby='#{field_id}-error'" if has_errors? %>
+        >
+      <% end %>
+    <% end %>
+
+  <% end %>
+  <%# / input type branching %>
+
+  <%# ── Hint text ──────────────────────────────────────────────────── %>
+  <% if @hint.present? && !has_errors? %>
+    <p class="lcars-section-label" style="color: var(--lcars-gray-mid); margin-top: 3px;">
+      <%= @hint %>
+    </p>
+  <% end %>
+
+  <%# ── Error messages ─────────────────────────────────────────────── %>
+  <% if has_errors? %>
+    <% error_messages.each do |msg| %>
+      <p class="lcars-field-error"
+         id="<%= field_id %>-error"
+         role="alert">
+        ✕ <%= msg %>
+      </p>
+    <% end %>
+  <% end %>
+
+</div>

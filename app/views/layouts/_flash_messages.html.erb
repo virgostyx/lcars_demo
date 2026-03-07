@@ -1,0 +1,23 @@
+<%# app/views/layouts/_flash_messages.html.erb %>
+<div class="lcars-toast-container"
+     aria-live="polite"
+     aria-atomic="false"
+     id="flash-messages">
+
+  <% flash.each do |type, message| %>
+    <%
+      alert_type = case type.to_s
+                   when "notice", "success" then :success
+                   when "alert", "error"    then :danger
+                   when "warning"           then :warning
+                   else :info
+                   end
+    %>
+    <%= render Lcars::Feedback::ToastComponent.new(
+      type: alert_type,
+      message: message,
+      dismissible: true
+    ) %>
+  <% end %>
+
+</div>

@@ -1,0 +1,52 @@
+<%# app/components/lcars/forms/button_component.html.erb %>
+
+<% tag_type = render_as_link? ? :a : :button %>
+
+<%= content_tag(
+  tag_type,
+  class: button_classes,
+  href: (render_as_link? ? @href : nil),
+  type: (render_as_link? ? nil : @type),
+  disabled: (!render_as_link? && @disabled) || nil,
+  aria: {
+    label:    aria_label,
+    disabled: @disabled.to_s,
+    busy:     @loading.to_s
+  },
+  tabindex: (@disabled ? "-1" : nil),
+  **data_attributes.transform_keys { |k| :"data-#{k.to_s.dasherize}" }
+) do %>
+
+  <% if @indicator %>
+    <%# Left indicator block — darker shade, pill left end %>
+    <span class="lcars-btn__indicator <%= indicator_colour_class %>" aria-hidden="true">
+      <% if @icon %>
+        <span style="font-size: 0.70rem;"><%= @icon %></span>
+      <% end %>
+    </span>
+
+    <%# Label text %>
+    <span class="lcars-btn__label">
+      <% if @loading %>
+        <span class="lcars-blink" aria-hidden="true">█</span>
+        <span class="sr-only">Loading…</span>
+      <% else %>
+        <%= @label %>
+      <% end %>
+    </span>
+
+  <% else %>
+    <%# Standard button — optional icon prefix + label %>
+    <% if @icon %>
+      <span class="lcars-btn__icon" aria-hidden="true"><%= @icon %></span>
+    <% end %>
+
+    <% if @loading %>
+      <span class="lcars-blink" aria-hidden="true">█&nbsp;█&nbsp;█</span>
+      <span class="sr-only">Loading…</span>
+    <% else %>
+      <%= @label %>
+    <% end %>
+  <% end %>
+
+<% end %>

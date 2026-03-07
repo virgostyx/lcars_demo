@@ -1,1 +1,19 @@
-@import "tailwindcss";
+/* 1. Google Fonts — LCARS Typography */
+@import url('https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+/* 2. LCARS joernweissenborn base framework */
+@import "lcars/lcars_base.css";
+
+/* ". LCARS design tokens (CSS custom properties) */
+@import "lcars/lcars_tokens.css";
+
+/* 4. LCARS extensions (layouts, components, utilities) */
+@import "lcars/lcars_extensions.css";
+
+/* 5. Application-specific overrides (your app's custom styles) */
+@import "lcars/lcars_app.css"; /* app/assets/stylesheets/application.tailwind.css */
+
+/* 6. Tailwind base layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

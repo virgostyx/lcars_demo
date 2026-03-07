@@ -1,0 +1,67 @@
+<%# app/components/lcars/feedback/modal_component.html.erb %>
+
+<%#
+  The modal is hidden by default (via the `hidden` attribute).
+  Trigger it from outside using:
+    data-action="click->lcars-modal#open"
+  with the modal's id as an outlet or target reference.
+%>
+
+<div
+  id="<%= @id %>"
+  class="lcars-modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="<%= @id %>-title"
+  aria-hidden="true"
+  hidden
+  data-controller="lcars-modal"
+  data-action="click->lcars-modal#backdropClose keydown.esc->lcars-modal#close"
+>
+
+  <div
+    class="lcars-modal <%= modal_size_class %>"
+    style="width:100%;"
+    data-lcars-modal-target="panel"
+    data-action="click->lcars-modal#stopPropagation"
+    tabindex="-1"
+  >
+
+    <%# ── Header bar ────────────────────────────────────────────────── %>
+    <div class="lcars-modal__header <%= header_colour_class %>">
+      <h2 id="<%= @id %>-title" class="lcars-modal__title">
+        <%= @title %>
+      </h2>
+
+      <% if @dismissible %>
+        <button
+          class="lcars-modal__close"
+          data-action="click->lcars-modal#close"
+          aria-label="Close dialog"
+          type="button"
+        >✕</button>
+      <% end %>
+    </div>
+
+    <%# ── Body with decorative sidebar strip ────────────────────────── %>
+    <div class="lcars-modal__body">
+      <%# Decorative left accent strip (different colour from header) %>
+      <div
+        class="lcars-modal__sidebar <%= sidebar_colour_class %>"
+        aria-hidden="true"
+      ></div>
+
+      <div class="lcars-modal__content">
+        <%= body %>
+      </div>
+    </div>
+
+    <%# ── Footer ─────────────────────────────────────────────────────── %>
+    <% if footer %>
+      <div class="lcars-modal__footer">
+        <%= footer %>
+      </div>
+    <% end %>
+
+  </div>
+</div>

@@ -1,29 +1,62 @@
+<%# app/views/layouts/application.html.erb %>
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= content_for(:title) || "Lcars Demo" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Lcars Demo">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="turbo-cache-control" content="no-preview">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 
-    <%= yield :head %>
+  <title><%= content_for?(:title) ? yield(:title) : "LCARS System" %> | USS INVICTUS</title>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+  <%# Stylesheets %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+  <%# JavaScript %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+</head>
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
-  </head>
+<body class="h-full"
+      data-controller="<%= content_for?(:body_controllers) ? yield(:body_controllers) : '' %>">
 
-  <body>
+<%# Flash messages — rendered as LCARS toasts %>
+<%= render "layouts/flash_messages" %>
+
+<%# Main shell — uses the LCARS Shell ViewComponent %>
+<%= render Lcars::Layout::ShellComponent.new(
+  title:          content_for?(:page_title) ? yield(:page_title) : "LCARS",
+  page_id:        content_for?(:page_id) ? yield(:page_id) : nil,
+  top_color:      :lilac,
+  sidebar_color:  :purple,
+  bottom_color:   :mariner
+) do |shell| %>
+
+  <% shell.with_sidebar do %>
+    <%= render Lcars::Navigation::NavComponent.new(
+      groups:       lcars_navigation_groups,
+      current_path: request.path
+    ) %>
+  <% end %>
+
+  <% shell.with_content do %>
+    <%# Breadcrumb (if provided) %>
+    <% if content_for?(:breadcrumb) %>
+      <div class="mb-lg">
+        <%= yield :breadcrumb %>
+      </div>
+    <% end %>
+
+    <%# Page header (if provided) %>
+    <% if content_for?(:page_header) %>
+      <%= yield :page_header %>
+    <% end %>
+
+    <%# Main content %>
     <%= yield %>
-  </body>
+  <% end %>
+
+<% end %>
+
+</body>
 </html>

@@ -38,5 +38,18 @@ module LcarsDemo
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    config.view_component.view_component_path = "app/components"
+    config.view_component.generate.sidecar = false
+    config.view_component.generate.stimulus_controller = false
+
+    # Enable previews in development
+    if Rails.env.development? || Rails.env.test?
+      config.view_component.preview_paths ||= []
+      config.view_component.preview_paths << Rails.root.join("spec/components/previews").to_s
+    end
+
+    # Preview controller (for Lookbook)
+    config.view_component.preview_controller = "Lookbook::PreviewController"
   end
 end

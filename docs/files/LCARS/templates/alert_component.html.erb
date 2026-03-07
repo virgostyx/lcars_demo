@@ -1,0 +1,41 @@
+<%# app/components/lcars/feedback/alert_component.html.erb %>
+
+<div
+  class="<%= alert_classes %>"
+  role="<%= red_alert? ? 'alert' : 'status' %>"
+  aria-live="<%= red_alert? ? 'assertive' : 'polite' %>"
+  aria-atomic="true"
+  <% if @dismissible %>
+    data-controller="lcars-alert"
+    data-lcars-alert-target="container"
+  <% end %>
+>
+
+  <%# Icon %>
+  <div class="lcars-alert__icon" aria-hidden="true"><%= @icon %></div>
+
+  <%# Content %>
+  <div class="lcars-alert__content" style="flex:1; min-width:0;">
+    <div class="lcars-alert__title"><%= @title %></div>
+
+    <% if @message.present? %>
+      <div class="lcars-alert__body"><%= @message %></div>
+    <% end %>
+
+    <%# Slot content (if provided via block) %>
+    <% if content? %>
+      <div class="lcars-alert__body" style="margin-top:4px;"><%= content %></div>
+    <% end %>
+  </div>
+
+  <%# Dismiss button %>
+  <% if @dismissible %>
+    <button
+      class="lcars-alert__dismiss"
+      style="background:none; border:none; cursor:pointer; color:var(--lcars-gray-mid); font-size:0.75rem; padding:0 4px; flex-shrink:0; align-self:flex-start;"
+      data-action="click->lcars-alert#dismiss"
+      aria-label="Dismiss this alert"
+    >✕</button>
+  <% end %>
+
+</div>
