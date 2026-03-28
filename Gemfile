@@ -4,7 +4,7 @@ source "https://rubygems.org"
 ruby "3.3.10"
 
 # ── Core ──────────────────────────────────────────────────────────────────
-gem "rails", "~> 8.0"
+gem "rails", "~> 8.1"
 gem "sqlite3", ">= 2.1"
 gem "puma", ">= 5.0"
 gem "propshaft"
