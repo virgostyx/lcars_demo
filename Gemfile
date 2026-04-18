@@ -16,7 +16,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 
 # ── UI Components ─────────────────────────────────────────────────────────
-gem "view_component", "~> 3.0"         # Component library
+gem "view_component", "~> 4.7"         # Component library
 gem "lookbook", "~> 2.3"               # Component preview (dev + staging)
 
 # ── Forms ─────────────────────────────────────────────────────────────────
